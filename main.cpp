@@ -3,6 +3,8 @@
 #include "LectoraCSV.h"
 #include "AVL.h"
 #include "Hash.h"
+#include "Heap.h"
+#include "BusquedaCadenas.h"
 using namespace std;
 
 int main(){
@@ -89,7 +91,97 @@ int main(){
         cout << " >> CORRECTO: El sistema confirmo que el ID " << idFalso << " no existe." << endl;
     }
 
-    cout << "\nPresione Enter para salir...";
-    cin.get();
+    int opcion;
+    do {
+        cout << "\n================ MENU DE OPCIONES ================" << endl;
+        cout << "1. Top 10 Mejores Estudiantes" << endl;
+        cout << "2. Top 10 Peores Estudiantes" << endl;
+        cout << "3. Buscar Estudiante por Apellido" << endl;
+        cout << "4. Buscar Estudiante por ID" << endl;
+        cout << "5. Salir" << endl;
+        cout << "Seleccione una opcion: ";
+        if (!(cin >> opcion)) {
+            cin.clear();
+            cin.ignore(10000, '\n');
+            opcion = 0;
+        }
+
+        switch(opcion) {
+            case 1: {
+                MaxHeap maxHeap;
+                for(int i = 0; i < 300; i++){
+                    if(vectorAlumnos[i] != nullptr){
+                        maxHeap.insert(vectorAlumnos[i]);
+                    }
+                }
+                cout << "\n--- 10 MEJORES ESTUDIANTES ---" << endl;
+                for(int i = 0; i < 10; i++){
+                    Estudiante* top = maxHeap.extractMax();
+                    if(top) {
+                        cout << i+1 << ". " << top->apellidos << ", " << top->nombre 
+                             << " | PPA: " << top->ppa << endl;
+                    }
+                }
+                break;
+            }
+            case 2: {
+                MinHeap minHeap;
+                for(int i = 0; i < 300; i++){
+                    if(vectorAlumnos[i] != nullptr){
+                        minHeap.insert(vectorAlumnos[i]);
+                    }
+                }
+                cout << "\n--- 10 PEORES ESTUDIANTES  ---" << endl;
+                for(int i = 0; i < 10; i++){
+                    Estudiante* bottom = minHeap.extractMin();
+                    if(bottom) {
+                        cout << i+1 << ". " << bottom->apellidos << ", " << bottom->nombre 
+                             << " | PPA: " << bottom->ppa << endl;
+                    }
+                }
+                break;
+            }
+            case 3: {
+                string patronBusqueda;
+                cout << "Ingrese el fragmento de apellido a buscar: ";
+                cin >> patronBusqueda;
+                cout << "\nResultados de la busqueda para '" << patronBusqueda << "':" << endl;
+                bool encontradoKMP = false;
+                for(int i = 0; i < 300; i++){
+                    if(vectorAlumnos[i] != nullptr){
+                        if(buscarKMP(vectorAlumnos[i]->apellidos, patronBusqueda)){
+                            cout << "- " << vectorAlumnos[i]->apellidos << ", " << vectorAlumnos[i]->nombre 
+                                 << " (ID: " << vectorAlumnos[i]->codigo << ")" << endl;
+                            encontradoKMP = true;
+                        }
+                    }
+                }
+                if(!encontradoKMP){
+                    cout << "No se encontraron coincidencias." << endl;
+                }
+                break;
+            }
+            case 4: {
+                string idBusqueda;
+                cout << "Ingrese el ID del estudiante a buscar: ";
+                cin >> idBusqueda;
+                Estudiante* encontrado = tablaAlumnos.lookup(idBusqueda);
+                if(encontrado != nullptr){
+                    cout << "\n >> ENCONTRADO: " << encontrado->apellidos << ", " << encontrado->nombre
+                         << " | PPA: " << encontrado->ppa << endl;
+                }else{
+                    cout << "\n >> No se encontro ningun estudiante con el ID '" << idBusqueda << "'." << endl;
+                }
+                break;
+            }
+            case 5:
+                cout << "Saliendo del programa..." << endl;
+                break;
+            default:
+                cout << "Opcion invalida, intente de nuevo." << endl;
+        }
+    } while(opcion != 5);
+
+    return 0;
 }
 
