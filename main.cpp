@@ -88,4 +88,8 @@ int main(){
     }else{
         cout << " >> CORRECTO: El sistema confirmo que el ID " << idFalso << " no existe." << endl;
     }
+
+    cout << "\nPresione Enter para salir...";
+    cin.get();
 }
+
