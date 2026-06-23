@@ -3,7 +3,7 @@
 #include <cctype>
 
 void computeLPSArray(const std::string& pat, int M, std::vector<int>& lps) {
-    // Calcula el arreglo LPS (Longest Proper Prefix which is also Suffix).
+    // Calcula el arreglo LPS
     // Esto preprocesa el patrón para saber cuántos caracteres podemos saltar en caso de una falla en la coincidencia.
     int len = 0;
     lps[0] = 0;
@@ -29,7 +29,7 @@ bool buscarKMP(const std::string& txt, const std::string& pat) {
     if (pat.empty()) return true;
     if (txt.empty()) return false;
 
-    // Convertir ambas a mayúsculas para búsqueda por igual de mayúsculas/minúsculas
+    // Convertir ambas a mayúsculas para búsqueda por igual de mayúsculas y minúsculas
     std::string txtUpper = txt;
     std::string patUpper = pat;
     for(char &c : txtUpper) c = toupper(static_cast<unsigned char>(c));

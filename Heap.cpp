@@ -15,7 +15,8 @@ void MaxHeap::heapifyUp(int i) {
 
 void MaxHeap::heapifyDown(int i) {
     // Comparar el nodo con sus hijos izquierdo y derecho.
-    // Encontrar el mayor de los 3. Si el padre no es el mayor, intercambiar y continuar bajando.
+    // Encontrar el mayor de los 3. 
+    // Si el padre no es el mayor, intercambiar y continuar bajando.
     int maxIndex = i;
     int l = leftChild(i);
     int r = rightChild(i);
@@ -34,13 +35,13 @@ void MaxHeap::heapifyDown(int i) {
 }
 
 void MaxHeap::insert(Estudiante* est) {
-    // Insertar el nuevo estudiante al final del arreglo y luego "subirlo" (heapifyUp) a su posición correcta
+    // Insertar el nuevo estudiante al final del arreglo y luego subirlo a su posición correcta
     heap.push_back(est);
     heapifyUp(heap.size() - 1);
 }
 
 Estudiante* MaxHeap::extractMax() {
-    // Retornar la raíz (el de mayor PPA), poner el último elemento en la raíz y "hundirlo" (heapifyDown)
+    // Retornar la raíz (el de mayor PPA), poner el último elemento en la raíz y hacerle heapifyDown
     if (heap.empty()) return nullptr;
 
     Estudiante* result = heap[0];
@@ -71,7 +72,8 @@ void MinHeap::heapifyUp(int i) {
 
 void MinHeap::heapifyDown(int i) {
     // Comparar el nodo con sus hijos.
-    // Encontrar el menor de los 3. Si el padre no es el menor, intercambiar y continuar bajando.
+    // Encontrar el menor de los 3. 
+    // Si el padre no es el menor, intercambiar y continuar bajando.
     int minIndex = i;
     int l = leftChild(i);
     int r = rightChild(i);
@@ -90,13 +92,13 @@ void MinHeap::heapifyDown(int i) {
 }
 
 void MinHeap::insert(Estudiante* est) {
-    // Insertar el nuevo estudiante al final del arreglo y luego "subirlo" (heapifyUp) a su posición correcta
+    // Insertar el nuevo estudiante al final del arreglo y luego subirlo a su posición correcta
     heap.push_back(est);
     heapifyUp(heap.size() - 1);
 }
 
 Estudiante* MinHeap::extractMin() {
-    // Retornar la raíz (el de menor PPA), poner el último elemento en la raíz y "hundirlo" (heapifyDown)
+    // Retornar la raíz (el de menor PPA), poner el último elemento en la raíz y hacerle heapifyDown
     if (heap.empty()) return nullptr;
 
     Estudiante* result = heap[0];
